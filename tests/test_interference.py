@@ -2,9 +2,13 @@ from pydantic import ValidationError
 import pytest
 from fastapi.testclient import TestClient
 
-from interference import load_models, predict_sentiment
+from src.scripts.download_artifacts import load_models
+from app import predict_sentiment
 from api.models.sentiment import PredictRequest
 import app
+from src.scripts.settings import Settings
+
+settings = Settings()
 
 
 @pytest.fixture(scope="session")
@@ -18,15 +22,13 @@ def test_predict_request_rejects_empty():
 
 
 def test_load_models():
-    lr_model, st_model = load_models()
+    lr_model, st_model = load_models(settings)
 
     assert lr_model is not None
     assert st_model is not None
 
 
 def test_predict_sentiment():
-    lr_model, st_model = load_models()
-
     expected = ["negative", "neutral", "positive"]
     samples = [
         "This is a negative message.",
@@ -37,7 +39,7 @@ def test_predict_sentiment():
     for i in range(len(expected)):
         exp = expected[i]
         sample = samples[i]
-        prediction = predict_sentiment(lr_model, st_model, sample)
+        prediction = predict_sentiment(sample)
         assert prediction == exp
 
 

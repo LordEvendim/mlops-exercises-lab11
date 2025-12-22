@@ -1,0 +1,13 @@
+.vscode
+.*_cache
+
+model
+.venv
+
+**/__pycache__
+**/data
+
+**/*.parquet
+**/*.env
+
+**/abo-images-small
