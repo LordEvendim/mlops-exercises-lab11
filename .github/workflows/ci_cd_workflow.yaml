@@ -42,7 +42,7 @@ jobs:
         run: uv run pytest tests/
 
   deployment:
-    name: checks_and_tests
+    name: deploy
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code repo
